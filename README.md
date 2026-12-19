@@ -2,6 +2,8 @@
 
 **Don't just get answers. Get proof.**
 
+[Open the public EvidenceIQ demo](https://evidence-iq-73517144047.asia-south1.run.app)
+
 EvidenceIQ investigates documents, traces claims to original passages, and audits conflicting financial records. Built for Gemini 4 Build Day, Track 03 — Read Everything.
 
 ## Architecture

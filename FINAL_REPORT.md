@@ -24,9 +24,11 @@ Verified Python 3.12.16, ADK 2.17.0, Google Gen AI 3.12.0, FastAPI 0.168.3, PyMu
 
 ## Deployment and repository
 
-Cloud Run deployment has **not** been performed. The local Google Cloud CLI is absent and no local Cloud credentials were found. The signed-in Chrome console opened the target project and displayed billing information. Cloud Shell requested authorization to use Google Cloud credentials. Project IAM and deployment readiness remain unverified. No public application URL exists.
+Cloud Run deployed revision `evidence-iq-00001-j22` in `asia-south1`, project `gdp-event-zjnbou`. Cloud Run reported the revision ready with 100% traffic. Billing was enabled, and the existing Secret Manager key was bound to the runtime service account. The service uses zero minimum and one maximum instance.
 
-The Cloud Shell script checks billing and uses Secret Manager, zero minimum instances and one maximum instance. Run it from an authenticated Cloud Shell after cloning the published repository. Verify the returned URL and a real audit before announcing the service.
+[Public application](https://evidence-iq-73517144047.asia-south1.run.app)
+
+The public root and agent discovery returned HTTP 200. A public session and audit request also returned HTTP 200. The response contained all four specialized agent authors, a numerical discrepancy and hybrid retrieval. Hydrogen generation was unavailable and the response used the labeled fallback. Browser-driven chat remains unverified.
 
 The [public EvidenceIQ repository](https://github.com/MohdDanishA786/EvidenceIQ) was created under the verified user account. Public visibility and the main branch were verified. The staged files passed a credential scan.
 
@@ -34,8 +36,8 @@ The [public EvidenceIQ repository](https://github.com/MohdDanishA786/EvidenceIQ)
 
 Public mode rejects uploads and custom session state, scopes sessions to a random secure browser cookie, limits requests and caps session creation. Local session history can retain deleted uploads. Public users should avoid confidential information. The demo has ephemeral session storage and process-local limits. Model-based semantic comparisons depend on provider availability. Extraction can miss implicit claims and financial contexts. Coverage is a measure of evaluated claims, not a probability of truth.
 
-The React frontend, OCR and direct video processing are deferred. No public Cloud Run service has been verified. No credentials are included in the repository.
+The React frontend, OCR and direct video processing are deferred. No credentials are included in the repository.
 
 ## Remaining steps
 
-Authenticate to the target Google Cloud project in Cloud Shell, verify billing and IAM, and run the deployment script. Enter the Gemini key securely if the project has no matching secret. Recheck Hydrogen generation and the live audit after deployment. The service may incur Cloud Run, Cloud Build and API usage charges.
+Recheck Hydrogen generation when the provider recovers. Verify browser chat and citation rendering. The service may incur Cloud Run, Cloud Build and API usage charges.
