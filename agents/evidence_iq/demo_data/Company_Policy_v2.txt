@@ -1,0 +1,3 @@
+Fictional Acme Analytics policy version 2.
+Effective 2026-01-01.
+Finance records require review by two staff members.

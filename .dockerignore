@@ -1,0 +1,11 @@
+**
+!Dockerfile
+!requirements.txt
+!cloud_app.py
+!agents/
+!agents/evidence_iq/
+!agents/evidence_iq/**
+**/.env*
+**/.adk/**
+**/__pycache__/**
+**/*.pyc
