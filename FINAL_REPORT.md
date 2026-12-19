@@ -24,11 +24,11 @@ Verified Python 3.12.16, ADK 2.17.0, Google Gen AI 3.12.0, FastAPI 0.168.3, PyMu
 
 ## Deployment and repository
 
-Cloud Run deployment has **not** been performed. The local Google Cloud CLI is absent, no local Cloud credentials were found, and the Google Cloud console requested sign-in. Project billing and IAM could not be verified. No public application URL exists.
+Cloud Run deployment has **not** been performed. The local Google Cloud CLI is absent and no local Cloud credentials were found. The signed-in Chrome console opened the target project and displayed billing information. Cloud Shell requested authorization to use Google Cloud credentials. Project IAM and deployment readiness remain unverified. No public application URL exists.
 
 The Cloud Shell script checks billing and uses Secret Manager, zero minimum instances and one maximum instance. Run it from an authenticated Cloud Shell after cloning the published repository. Verify the returned URL and a real audit before announcing the service.
 
-GitHub repository publication is pending verification.
+The [public EvidenceIQ repository](https://github.com/MohdDanishA786/EvidenceIQ) was created under the verified user account. Public visibility and the main branch were verified. The staged files passed a credential scan.
 
 ## Security and limitations
 
