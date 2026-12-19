@@ -65,8 +65,17 @@ async def public_demo_limits(request: Request, call_next):
                 session_payload = json.loads(body or b"{}")
             except ValueError:
                 return JSONResponse({"error": "Invalid session request."}, status_code=400)
-            if not isinstance(session_payload, dict) or session_payload.get("state"):
+            if not isinstance(session_payload, dict):
+                return JSONResponse({"error": "Invalid session request."}, status_code=400)
+            state = session_payload.get("state")
+            if state is not None and not isinstance(state, dict):
                 return JSONResponse({"error": "Custom session state is disabled."}, status_code=403)
+            if state:
+                metadata = state.get("__session_metadata__")
+                if (set(state) != {"__session_metadata__"} or not isinstance(metadata, dict)
+                    or set(metadata) != {"displayName"} or not isinstance(metadata["displayName"], str)
+                    or len(metadata["displayName"]) > 200):
+                    return JSONResponse({"error": "Custom session state is disabled."}, status_code=403)
             with _lock:
                 if _sessions_created >= 500:
                     return JSONResponse({"error": "Demo session capacity reached."}, status_code=429)

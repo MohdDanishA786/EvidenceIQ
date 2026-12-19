@@ -140,6 +140,12 @@ with TestClient(app, base_url='https://demo.test') as a, TestClient(app, base_ur
     sid = session.json()['id']
     assert a.get('/apps/evidence_iq/users/user/sessions/'+sid).status_code == 200
     assert b.get('/apps/evidence_iq/users/user/sessions/'+sid).status_code == 404
+    named = a.post('/apps/evidence_iq/users/user/sessions',
+                   json={'state': {'__session_metadata__': {'displayName': 'What is revenue?'}}})
+    assert named.status_code == 200
+    assert b.get('/apps/evidence_iq/users/user/sessions/'+named.json()['id']).status_code == 404
+    assert a.post('/apps/evidence_iq/users/user/sessions',
+                  json={'state': {'__session_metadata__': {'displayName': 'x', 'admin': True}}}).status_code == 403
     assert a.post('/apps/evidence_iq/users/user/sessions', json={'state': {'evidence_uploads': []}}).status_code == 403
     assert a.post('/run', json={'appName':'evidence_iq','newMessage':{'parts':[{'inlineData':{}}]}}).status_code == 403
     assert a.post('/run', json={'appName':'other'}).status_code == 403
